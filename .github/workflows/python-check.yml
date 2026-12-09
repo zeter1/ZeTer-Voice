@@ -3,12 +3,8 @@ name: Python checks
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "**/*.md"
   pull_request:
     branches: [main]
-    paths-ignore:
-      - "**/*.md"
   workflow_dispatch:
 
 permissions:
@@ -37,7 +33,7 @@ jobs:
 
       - name: Install runtime dependencies for tests
         shell: pwsh
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt "coverage==7.18.0"
 
       - name: Compile Python source and tests
         shell: pwsh
@@ -54,7 +50,23 @@ jobs:
           $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'tts-ci-state'
           python -c "from pathlib import Path; from tts_app import runtime; root=Path.cwd().resolve(); assert runtime.STORAGE_BASE_DIR.resolve() == root; assert runtime.SETTINGS_DIR.resolve().is_relative_to(root); assert runtime.LOGS_DIR.resolve().is_relative_to(root)"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/verify.py
+          python -m coverage run --rcfile=coverage-ci.ini tools/verify.py
+
+      - name: Combine coverage data
+        shell: pwsh
+        run: python -m coverage combine --rcfile=coverage-ci.ini
+
+      - name: Generate Cobertura report
+        shell: pwsh
+        run: python -m coverage xml --rcfile=coverage-ci.ini -o coverage.xml
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: zeter-coverage
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Verify SAPI and FFmpeg dependencies
         shell: pwsh
