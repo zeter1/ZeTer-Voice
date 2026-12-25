@@ -23,6 +23,7 @@ class TaskUiSidebarMixin:
         self.sidebar_canvas.create_window(0, 0, window=self.sidebar_content, anchor="nw")
         self._build_voice_controls()
         self._build_capture_controls()
+        self._sidebar_content_size = None
         self.sidebar_content.bind("<Configure>", self._sync_sidebar_scroll)
         self.sidebar_canvas.bind("<Configure>", self._sync_sidebar_scroll)
         self.sidebar_canvas.bind("<MouseWheel>", self._scroll_sidebar)
@@ -37,8 +38,13 @@ class TaskUiSidebarMixin:
     def _sync_sidebar_scroll(self, _event: tk.Event) -> None:
         width = self.sidebar_content.winfo_reqwidth()
         height = self.sidebar_content.winfo_reqheight()
-        self.sidebar_canvas.configure(width=width, scrollregion=(0, 0, width, height))
-        if self.sidebar_canvas.winfo_height() < height:
+        if self._sidebar_content_size != (width, height):
+            self.sidebar_canvas.configure(width=width, scrollregion=(0, 0, width, height))
+            self._sidebar_content_size = (width, height)
+        overflow = self.sidebar_canvas.winfo_height() < height
+        if overflow == bool(self.sidebar_scrollbar.winfo_manager()):
+            return
+        if overflow:
             self.sidebar_scrollbar.grid()
         else:
             self.sidebar_scrollbar.grid_remove()

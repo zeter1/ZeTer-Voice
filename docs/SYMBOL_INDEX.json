@@ -18,7 +18,7 @@
     },
     {
       "path": "tts_app/app.py",
-      "bytes": 2072,
+      "bytes": 2141,
       "lines": 70
     },
     {
@@ -183,7 +183,7 @@
     },
     {
       "path": "tts_app/runtime_core.py",
-      "bytes": 10605,
+      "bytes": 10952,
       "lines": 348
     },
     {
@@ -298,13 +298,13 @@
     },
     {
       "path": "tts_app/task_ui_build.py",
-      "bytes": 16056,
+      "bytes": 16383,
       "lines": 328
     },
     {
       "path": "tts_app/task_ui_sidebar.py",
-      "bytes": 11398,
-      "lines": 213
+      "bytes": 11675,
+      "lines": 219
     },
     {
       "path": "tts_app/task_ui_state.py",
@@ -423,8 +423,8 @@
     },
     {
       "path": "tts_app/workspace_theme.py",
-      "bytes": 12637,
-      "lines": 228
+      "bytes": 12845,
+      "lines": 229
     }
   ],
   "symbols": [
@@ -2934,7 +2934,7 @@
       "kind": "class",
       "path": "tts_app/task_ui_sidebar.py",
       "line": 13,
-      "end_line": 212
+      "end_line": 218
     },
     {
       "symbol": "TaskUiSidebarMixin._build_sidebar",
@@ -2942,95 +2942,95 @@
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
       "line": 14,
-      "end_line": 29
+      "end_line": 30
     },
     {
       "symbol": "TaskUiSidebarMixin._bind_sidebar_navigation",
       "short_symbol": "_bind_sidebar_navigation",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 31,
-      "end_line": 35
+      "line": 32,
+      "end_line": 36
     },
     {
       "symbol": "TaskUiSidebarMixin._sync_sidebar_scroll",
       "short_symbol": "_sync_sidebar_scroll",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 37,
-      "end_line": 45
+      "line": 38,
+      "end_line": 51
     },
     {
       "symbol": "TaskUiSidebarMixin._scroll_sidebar",
       "short_symbol": "_scroll_sidebar",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 47,
-      "end_line": 51
+      "line": 53,
+      "end_line": 57
     },
     {
       "symbol": "TaskUiSidebarMixin._reveal_sidebar_focus",
       "short_symbol": "_reveal_sidebar_focus",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 53,
-      "end_line": 62
+      "line": 59,
+      "end_line": 68
     },
     {
       "symbol": "TaskUiSidebarMixin._build_voice_controls",
       "short_symbol": "_build_voice_controls",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 64,
-      "end_line": 116
+      "line": 70,
+      "end_line": 122
     },
     {
       "symbol": "TaskUiSidebarMixin._add_voice_slider",
       "short_symbol": "_add_voice_slider",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 118,
-      "end_line": 146
+      "line": 124,
+      "end_line": 152
     },
     {
       "symbol": "TaskUiSidebarMixin._build_capture_controls",
       "short_symbol": "_build_capture_controls",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 148,
-      "end_line": 182
+      "line": 154,
+      "end_line": 188
     },
     {
       "symbol": "TaskUiSidebarMixin._resize_sidebar",
       "short_symbol": "_resize_sidebar",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 184,
-      "end_line": 189
+      "line": 190,
+      "end_line": 195
     },
     {
       "symbol": "TaskUiSidebarMixin._toggle_sidebar",
       "short_symbol": "_toggle_sidebar",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 191,
-      "end_line": 192
+      "line": 197,
+      "end_line": 198
     },
     {
       "symbol": "TaskUiSidebarMixin._show_sidebar",
       "short_symbol": "_show_sidebar",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 194,
-      "end_line": 205
+      "line": 200,
+      "end_line": 211
     },
     {
       "symbol": "TaskUiSidebarMixin._sync_edge_privacy_note",
       "short_symbol": "_sync_edge_privacy_note",
       "kind": "method",
       "path": "tts_app/task_ui_sidebar.py",
-      "line": 207,
-      "end_line": 212
+      "line": 213,
+      "end_line": 218
     },
     {
       "symbol": "TaskUiStateMixin",
@@ -4290,14 +4290,14 @@
       "kind": "function",
       "path": "tts_app/workspace_theme.py",
       "line": 61,
-      "end_line": 179
+      "end_line": 180
     },
     {
       "symbol": "apply_workspace_theme",
       "kind": "function",
       "path": "tts_app/workspace_theme.py",
-      "line": 182,
-      "end_line": 227
+      "line": 183,
+      "end_line": 228
     }
   ]
 }

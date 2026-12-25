@@ -61,7 +61,9 @@ def _switch_image(root, enabled: bool) -> tk.PhotoImage:
 def _apply_workspace_elements(root, style):
     images = []
 
-    def element(name, fill, edge, *, states=(), gap=0, radius=8, tile=3, background=WHITE):
+    # Tk repeats the center of a border image on every redraw. Keep the
+    # repeat area large, but independent of the widget's requested size.
+    def element(name, fill, edge, *, states=(), gap=0, radius=8, tile=160, background=WHITE):
         border = (radius, radius, radius + gap, radius)
         base = _rounded_image(root, fill, edge, radius=radius, gap=gap, tile=tile, background=background)
         variants = []
@@ -70,24 +72,22 @@ def _apply_workspace_elements(root, style):
             variants.append((*state.split(), variant))
             images.append(variant)
         images.append(base)
-        size_override = {"width": 1, "height": 1} if tile > 3 else {}
-        style.element_create(name, "image", base, *variants, border=border, padding=(1, 1), sticky="nsew", **size_override)
+        style.element_create(name, "image", base, *variants, border=border, padding=(1, 1),
+                             width=1, height=1, sticky="nsew")
 
-    element("Voice.Card", WHITE, BORDER, radius=10, tile=96, background=SURFACE)
+    element("Voice.Card", WHITE, BORDER, radius=10, tile=512, background=SURFACE)
     style.layout("Card.TFrame", [("Voice.Card", {"sticky": "nsew"})])
-    # Full-width contact rows use these button borders. A larger center tile
-    # avoids thousands of tiny Win32 blits without changing the corner radius.
     button_states = (
         ("disabled", SURFACE, BORDER), ("focus", WHITE, FOCUS), ("pressed", ACCENT_WASH, FOCUS),
         ("active", "#f4f5ff", "#bbc2ee"),
     )
-    element("Voice.Button.border", WHITE, BORDER, tile=96, states=button_states)
-    element("Voice.SurfaceButton.border", WHITE, BORDER, tile=96, background=SURFACE, states=button_states)
+    element("Voice.Button.border", WHITE, BORDER, states=button_states)
+    element("Voice.SurfaceButton.border", WHITE, BORDER, background=SURFACE, states=button_states)
     element("Voice.Primary.border", ACCENT_WASH, "#b6beff", states=(
         ("disabled", SURFACE, BORDER), ("focus", ACCENT_WASH, FOCUS),
         ("pressed", "#dce1ff", FOCUS), ("active", "#e4e8ff", "#a4aff3"),
     ))
-    element("Voice.Contact.border", "#f8f9ff", "#dce2f3", tile=96, states=(
+    element("Voice.Contact.border", "#f8f9ff", "#dce2f3", states=(
         ("focus", ACCENT_WASH, FOCUS), ("pressed", "#dce1ff", FOCUS),
         ("active", ACCENT_WASH, "#b6beff"),
     ))
@@ -134,18 +134,19 @@ def _apply_workspace_elements(root, style):
         ("selected", ACCENT_WASH, "#b6beff"), ("active", "#f4f5ff", "#bbc2ee"),
     ))
 
-    page = tk.PhotoImage(master=root, width=128, height=128)
-    page.put(SURFACE, to=(0, 0, 128, 128))
-    rule = tk.PhotoImage(master=root, width=8, height=5)
-    rule.put(WHITE, to=(0, 0, 8, 5))
+    page = tk.PhotoImage(master=root, width=512, height=512)
+    page.put(SURFACE, to=(0, 0, 512, 512))
+    rule = tk.PhotoImage(master=root, width=192, height=64)
+    rule.put(WHITE, to=(0, 0, 192, 64))
     selected = rule.copy()
-    selected.put(ACCENT, to=(0, 2, 8, 5))
+    selected.put(ACCENT, to=(0, 61, 192, 64))
     separator = tk.PhotoImage(master=root, width=128, height=1)
     separator.put(BORDER, to=(0, 0, 128, 1))
     style.element_create("Voice.Notebook.client", "image", page, width=1, height=1, sticky="nsew")
     style.element_create("Voice.Separator", "image", separator, width=1, sticky="ew")
     style.layout("Horizontal.TSeparator", [("Voice.Separator", {"sticky": "ew"})])
-    style.element_create("Voice.Section.tab", "image", rule, ("selected", selected), border=(0, 0, 0, 3), padding=(0, 0, 0, 0), sticky="nsew")
+    style.element_create("Voice.Section.tab", "image", rule, ("selected", selected),
+                         width=8, height=5, border=(0, 0, 0, 3), padding=(0, 0, 0, 0), sticky="nsew")
     style.layout("Section.TNotebook", [("Voice.Notebook.client", {"sticky": "nsew"})])
     style.layout("Section.TNotebook.Tab", _rename_element(style.layout("TNotebook.Tab"), "Notebook.tab", "Voice.Section.tab"))
 

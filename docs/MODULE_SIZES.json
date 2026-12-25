@@ -92,14 +92,14 @@
       "lines": 441
     },
     {
+      "path": "tts_app/task_ui_build.py",
+      "bytes": 16383,
+      "lines": 328
+    },
+    {
       "path": "tts_app/ui_messages_settings.py",
       "bytes": 16286,
       "lines": 341
-    },
-    {
-      "path": "tts_app/task_ui_build.py",
-      "bytes": 16056,
-      "lines": 328
     },
     {
       "path": "tts_app/problem_logger_compact.py",
@@ -152,14 +152,14 @@
       "lines": 251
     },
     {
+      "path": "tts_app/workspace_theme.py",
+      "bytes": 12845,
+      "lines": 229
+    },
+    {
       "path": "tts_app/ffmpeg_tools.py",
       "bytes": 12802,
       "lines": 417
-    },
-    {
-      "path": "tts_app/workspace_theme.py",
-      "bytes": 12637,
-      "lines": 228
     },
     {
       "path": "tts_app/widgets.py",
@@ -178,18 +178,18 @@
     },
     {
       "path": "tts_app/task_ui_sidebar.py",
-      "bytes": 11398,
-      "lines": 213
+      "bytes": 11675,
+      "lines": 219
+    },
+    {
+      "path": "tts_app/runtime_core.py",
+      "bytes": 10952,
+      "lines": 348
     },
     {
       "path": "tts_app/task_preview_controls.py",
       "bytes": 10678,
       "lines": 285
-    },
-    {
-      "path": "tts_app/runtime_core.py",
-      "bytes": 10605,
-      "lines": 348
     },
     {
       "path": "tts_app/app_shutdown.py",
@@ -328,7 +328,7 @@
     },
     {
       "path": "tts_app/app.py",
-      "bytes": 2072,
+      "bytes": 2141,
       "lines": 70
     },
     {

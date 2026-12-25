@@ -21,6 +21,34 @@ from tts_app.app_event_dispatch import AppEventDispatchMixin
 from tts_app.runtime_storage import STORAGE_BASE_DIR, load_settings, read_workspace_manifest
 from tts_app import app_tabs, app_workspace_save
 from tts_app.task_ui_state import VOICES_LOADING_STATUS, VOICES_UNAVAILABLE_STATUS
+from tts_app.workspace_theme import apply_workspace_theme
+
+
+class WorkspaceThemeTests(unittest.TestCase):
+    def test_resizable_surfaces_do_not_repeat_tiny_images(self):
+        root = tk.Tk()
+        root.withdraw()
+        self.addCleanup(root.destroy)
+        style = ttk.Style(root)
+        with patch.object(ttk, "Style", return_value=style), \
+                patch.object(style, "element_create", wraps=style.element_create) as create:
+            apply_workspace_theme(root)
+        elements = {call.args[0]: call for call in create.call_args_list}
+        # Bound center repeats for representative control and page sizes.
+        for name, width, height, limit in (
+            ("Voice.Notebook.tab", 150, 40, 2), ("Voice.Section.tab", 150, 40, 2),
+            ("Voice.Primary.border", 150, 40, 2), ("Voice.Field", 320, 32, 4),
+            ("Voice.Card", 1000, 700, 8), ("Voice.Notebook.client", 1440, 900, 12),
+        ):
+            with self.subTest(element=name):
+                call = elements[name]
+                left, top, right, bottom = call.kwargs.get("border", (0, 0, 0, 0))
+                image = call.args[2]
+                tile_w = image.width() - left - right
+                tile_h = image.height() - top - bottom
+                columns = (width - left - right + tile_w - 1) // tile_w
+                rows = (height - top - bottom + tile_h - 1) // tile_h
+                self.assertLessEqual(columns * rows, limit)
 
 
 class WorkspaceLayoutTests(unittest.TestCase):
@@ -356,6 +384,38 @@ class WorkspaceLayoutTests(unittest.TestCase):
         self.assertTrue(self.task.sidebar.winfo_ismapped())
         self.assertTrue(self.task.stop_preview_button.winfo_ismapped())
         self.assertEqual(self.task.text_box.get("1.0", "end-1c"), "Первое предложение. Второе предложение.")
+
+    def test_resize_only_reconfigures_sidebar_when_content_or_overflow_changes(self):
+        task = self.task
+        canvas, bar = task.sidebar_canvas, task.sidebar_scrollbar
+        width = max(1420, task.sidebar_content.winfo_reqwidth() + 800)
+        self.root.maxsize(width, 1200)
+        self.resize(width)
+        with patch.object(canvas, "configure", wraps=canvas.configure) as configure, \
+                patch.object(bar, "grid", wraps=bar.grid) as show, \
+                patch.object(bar, "grid_remove", wraps=bar.grid_remove) as hide:
+            heights = set()
+            for height in (780, 790, 800, 776):
+                self.root.geometry(f"{width}x{height}")
+                self.root.update()
+                heights.add(canvas.winfo_height())
+                self.assertEqual(bar.winfo_ismapped(), canvas.winfo_height() < task.sidebar_content.winfo_reqheight())
+            self.assertGreater(len(heights), 1)
+            configure.assert_not_called()
+            self.assertLessEqual(show.call_count + hide.call_count, 2)
+
+        extra = ttk.Frame(task.sidebar_content, height=canvas.winfo_height())
+        extra.pack()
+        self.root.update()
+        self.assertTrue(bar.winfo_ismapped())
+        canvas.yview_moveto(1)
+        self.root.update()
+        self.assertGreater(canvas.yview()[0], 0)
+        extra.destroy()
+        self.root.geometry(f"{width}x1100")
+        self.root.update()
+        self.assertFalse(bar.winfo_ismapped())
+        self.assertEqual(canvas.yview(), (0.0, 1.0))
 
     def test_edge_privacy_notice_stays_visible_with_the_sidebar_collapsed(self):
         self.task.voice_var.set("Microsoft Edge — Светлана (интернет)")
