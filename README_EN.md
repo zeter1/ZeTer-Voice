@@ -4,7 +4,7 @@
 
 ZeTer Voice reads text aloud on Windows and saves it as MP3. Paste text, open a TXT or Markdown file, or capture selected text from another app with a hotkey. Keep articles, notes, and scripts in separate tabs.
 
-**[Download ZeTer Voice for Windows](https://github.com/zeter1/ZeTer-Voice/releases)** · Windows 10/11 x64 · Pre-release build
+**[Download ZeTer Voice for Windows](https://github.com/zeter1/ZeTer-Voice/releases/latest)** · Windows 10/11 x64 · Stable build
 
 ## Create your first MP3
 

@@ -4,7 +4,7 @@
 
 ZeTer Voice озвучивает текст на Windows и сохраняет его в MP3. Вставьте текст, откройте TXT или Markdown либо перенесите выделенный фрагмент из другой программы горячей клавишей. Держите статьи, заметки и тексты для озвучивания в отдельных вкладках.
 
-**[Скачать ZeTer Voice для Windows](https://github.com/zeter1/ZeTer-Voice/releases)** · Windows 10/11 x64 · Предварительная сборка
+**[Скачать ZeTer Voice для Windows](https://github.com/zeter1/ZeTer-Voice/releases/latest)** · Windows 10/11 x64 · Стабильная сборка
 
 ## Первый MP3
 

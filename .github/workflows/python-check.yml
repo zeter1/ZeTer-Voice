@@ -150,8 +150,9 @@ jobs:
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --title "$title" --notes-file RELEASE_NOTES_RU.md
             gh release upload "$tag" release/ZeTer-Voice-x64.zip release/ZeTer-Voice-x64.sha256.txt --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest
           else
             gh release create "$tag" release/ZeTer-Voice-x64.zip release/ZeTer-Voice-x64.sha256.txt \
               --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$title" \
-              --notes-file RELEASE_NOTES_RU.md --prerelease
+              --notes-file RELEASE_NOTES_RU.md --latest
           fi
